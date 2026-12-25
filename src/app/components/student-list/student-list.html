@@ -1,0 +1,56 @@
+<div class="list-container">
+
+    <h2>Student List</h2>
+
+    <!-- Search input -->
+    <input type="text" placeholder="Search by name, email or course" [ngModel]="searchText()"
+        (ngModelChange)="searchText.set($event)" class="search-box" />
+
+    <!-- Student table -->
+    <table *ngIf="filteredStudents().length > 0; else noStudents">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Age</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let student of filteredStudents()">
+
+                <td>{{ student.id }}</td>
+                <td>{{ student.fullName }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.course }}</td>
+                <td>{{ student.age }}</td>
+
+                <td>
+
+                    <!-- Edit Button -->
+                    <button type="button" class="edit-btn" (click)="editStudent(student)">
+                        Edit
+                    </button>
+
+                    <!-- Delete Button -->
+                    <button type="button" class="delete-btn" (click)="deleteStudent(student.id)">
+                        Delete
+                    </button>
+
+                </td>
+
+            </tr>
+        </tbody>
+
+    </table>
+
+    <!-- Empty state -->
+    <ng-template #noStudents>
+        <p>No matching students found.</p>
+    </ng-template>
+
+</div>

@@ -1,0 +1,38 @@
+<div class="form-container">
+
+    <h2>{{ editingId !== null ? 'Edit Student' : 'Add Student' }}</h2>
+
+    <form #studentForm="ngForm" (ngSubmit)="saveStudent()">
+
+        <label>Full Name</label>
+
+        <input type="text" name="fullName" [(ngModel)]="student.fullName" required minlength="2"
+            placeholder="Enter full name">
+
+        <label>Email</label>
+
+        <input type="email" name="email" [(ngModel)]="student.email" required email placeholder="Enter email">
+
+        <label>Course</label>
+
+        <input type="text" name="course" [(ngModel)]="student.course" required placeholder="Enter course">
+
+        <label>Age</label>
+
+        <input type="number" name="age" [(ngModel)]="student.age" required min="16" max="100">
+
+        <button type="submit" [disabled]="studentForm.invalid">
+
+            {{ editingId !== null ? 'Update Student' : 'Add Student' }}
+
+        </button>
+
+        <button *ngIf="editingId !== null" type="button" (click)="resetForm()">
+            Cancel Edit
+        </button>
+
+    </form>
+
+    <p>{{ message }}</p>
+
+</div>

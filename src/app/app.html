@@ -1,0 +1,41 @@
+<header class="navbar">
+  <div class="nav-content">
+    <a class="brand" href="#home">🎓 StudentHub</a>
+
+    <nav aria-label="Main navigation">
+      <a href="#home">Dashboard</a>
+      <a href="#student-form">Add Student</a>
+      <a href="#student-list">Students</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+
+  <section class="welcome-section">
+    <span class="badge">STUDENT MANAGEMENT PORTAL</span>
+
+    <h1>Welcome to StudentHub</h1>
+
+    <p>
+      A simple and efficient way to register,
+      manage and track student information.
+    </p>
+  </section>
+
+  <app-dashboard></app-dashboard>
+
+  <section id="student-form" class="content-section">
+    <app-student-form></app-student-form>
+  </section>
+
+  <section id="student-list" class="content-section">
+    <app-student-list></app-student-list>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>StudentHub | Angular Student Management System</p>
+  <p>Assignment 1 - Frontend Development</p>
+</footer>

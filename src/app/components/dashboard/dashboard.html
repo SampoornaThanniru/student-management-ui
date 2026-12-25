@@ -1,0 +1,44 @@
+<section class="dashboard">
+
+    <div class="dashboard-heading">
+        <h2>Dashboard Overview</h2>
+        <p>Monitor your student records at a glance.</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="stat-card primary">
+            <div class="card-icon">👨‍🎓</div>
+
+            <div>
+                <p>Total Registered Students</p>
+                <h2>{{ totalStudents() }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card secondary">
+            <div class="card-icon">📚</div>
+
+            <div>
+                <p>Management System</p>
+                <h2>Active</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="quick-actions">
+        <h3>Quick Actions</h3>
+
+        <div class="action-buttons">
+            <a href="#student-form" class="add-btn">
+                + Register Student
+            </a>
+
+            <a href="#student-list" class="view-btn">
+                View All Students
+            </a>
+        </div>
+    </div>
+
+</section>
